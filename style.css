@@ -1,0 +1,235 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+/* Input Section */
+.lanes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.lane {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.lane:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+}
+
+.lane h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.vehicle-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vehicle-inputs label {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    font-weight: 500;
+}
+
+.vehicle-inputs input {
+    width: 80px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+#calculate-btn {
+    display: block;
+    width: 200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#calculate-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.sample-btn {
+    display: block;
+    width: 200px;
+    margin: 10px auto;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sample-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Results Section */
+.results-section {
+    margin-top: 40px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Intersection and Traffic Lights */
+.signal-display {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.intersection {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background: #2c3e50;
+    border-radius: 10px;
+}
+
+.road {
+    position: absolute;
+    background: #34495e;
+}
+
+.road.horizontal {
+    width: 100%;
+    height: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.road.vertical {
+    width: 60px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.traffic-light {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    background: #1a252f;
+    border-radius: 10px;
+}
+
+.traffic-light.north-light { top: 10px; left: 50%; transform: translateX(-50%); }
+.traffic-light.south-light { bottom: 10px; left: 50%; transform: translateX(-50%); flex-direction: column-reverse; }
+.traffic-light.east-light { right: 10px; top: 50%; transform: translateY(-50%); flex-direction: row; }
+.traffic-light.west-light { left: 10px; top: 50%; transform: translateY(-50%); flex-direction: row-reverse; }
+
+.light {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #444;
+    transition: all 0.3s ease;
+}
+
+.light.red.active { background: #e74c3c; box-shadow: 0 0 10px #e74c3c; }
+.light.yellow.active { background: #f39c12; box-shadow: 0 0 10px #f39c12; }
+.light.green.active { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; }
+
+/* Decision Info */
+.decision-info {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #667eea;
+}
+
+.decision-info h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.scores-breakdown, .explanation {
+    margin-top: 15px;
+}
+
+.scores-breakdown h4, .explanation h4 {
+    color: #34495e;
+    margin-bottom: 10px;
+}
+
+#scores-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.score-item {
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    border-left: 3px solid #667eea;
+}
+
+#explanation-text {
+    line-height: 1.6;
+    color: #555;
+}

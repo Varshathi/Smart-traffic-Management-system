@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Traffic Signal System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚦 Adaptive Traffic Signal Controller</h1>
+        
+        <!-- Traffic Input Section -->
+        <div class="input-section">
+            <h2>Enter Vehicle Counts</h2>
+            <div class="lanes-container">
+                <!-- North Lane -->
+                <div class="lane" id="north-lane">
+                    <h3>North Lane 🠕</h3>
+                    <div class="vehicle-inputs">
+                        <label>Cars: <input type="number" id="north-cars" min="0" value="0"></label>
+                        <label>Trucks: <input type="number" id="north-trucks" min="0" value="0"></label>
+                        <label>Buses: <input type="number" id="north-buses" min="0" value="0"></label>
+                        <label>Motorcycles: <input type="number" id="north-motorcycles" min="0" value="0"></label>
+                        <label>Emergency: <input type="number" id="north-emergency" min="0" value="0"></label>
+                    </div>
+                </div>
+
+                <!-- South Lane -->
+                <div class="lane" id="south-lane">
+                    <h3>South Lane 🠗</h3>
+                    <div class="vehicle-inputs">
+                        <label>Cars: <input type="number" id="south-cars" min="0" value="0"></label>
+                        <label>Trucks: <input type="number" id="south-trucks" min="0" value="0"></label>
+                        <label>Buses: <input type="number" id="south-buses" min="0" value="0"></label>
+                        <label>Motorcycles: <input type="number" id="south-motorcycles" min="0" value="0"></label>
+                        <label>Emergency: <input type="number" id="south-emergency" min="0" value="0"></label>
+                    </div>
+                </div>
+
+                <!-- East Lane -->
+                <div class="lane" id="east-lane">
+                    <h3>East Lane 🠖</h3>
+                    <div class="vehicle-inputs">
+                        <label>Cars: <input type="number" id="east-cars" min="0" value="0"></label>
+                        <label>Trucks: <input type="number" id="east-trucks" min="0" value="0"></label>
+                        <label>Buses: <input type="number" id="east-buses" min="0" value="0"></label>
+                        <label>Motorcycles: <input type="number" id="east-motorcycles" min="0" value="0"></label>
+                        <label>Emergency: <input type="number" id="east-emergency" min="0" value="0"></label>
+                    </div>
+                </div>
+
+                <!-- West Lane -->
+                <div class="lane" id="west-lane">
+                    <h3>West Lane 🠔</h3>
+                    <div class="vehicle-inputs">
+                        <label>Cars: <input type="number" id="west-cars" min="0" value="0"></label>
+                        <label>Trucks: <input type="number" id="west-trucks" min="0" value="0"></label>
+                        <label>Buses: <input type="number" id="west-buses" min="0" value="0"></label>
+                        <label>Motorcycles: <input type="number" id="west-motorcycles" min="0" value="0"></label>
+                        <label>Emergency: <input type="number" id="west-emergency" min="0" value="0"></label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="calculate-btn">Calculate Signal Timing</button>
+            <button onclick="loadSampleData()" class="sample-btn">Load Sample Data</button>
+        </div>
+
+        <!-- Results Display Section -->
+        <div class="results-section" id="results" style="display: none;">
+            <h2>Signal Decision</h2>
+            <div class="signal-display">
+                <div class="intersection">
+                    <div class="road horizontal"></div>
+                    <div class="road vertical"></div>
+                    
+                    <!-- Traffic Lights -->
+                    <div class="traffic-light north-light">
+                        <div class="light red" id="north-red"></div>
+                        <div class="light yellow" id="north-yellow"></div>
+                        <div class="light green" id="north-green"></div>
+                    </div>
+                    
+                    <div class="traffic-light south-light">
+                        <div class="light red" id="south-red"></div>
+                        <div class="light yellow" id="south-yellow"></div>
+                        <div class="light green" id="south-green"></div>
+                    </div>
+                    
+                    <div class="traffic-light east-light">
+                        <div class="light red" id="east-red"></div>
+                        <div class="light yellow" id="east-yellow"></div>
+                        <div class="light green" id="east-green"></div>
+                    </div>
+                    
+                    <div class="traffic-light west-light">
+                        <div class="light red" id="west-red"></div>
+                        <div class="light yellow" id="west-yellow"></div>
+                        <div class="light green" id="west-green"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-info">
+                <h3>Green Light: <span id="green-lane-display"></span></h3>
+                <p>Duration: <span id="green-time-display"></span> seconds</p>
+                <div class="scores-breakdown">
+                    <h4>Score Breakdown:</h4>
+                    <div id="scores-display"></div>
+                </div>
+                <div class="explanation">
+                    <h4>Decision Explanation:</h4>
+                    <p id="explanation-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+</html>
